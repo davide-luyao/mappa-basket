@@ -119,7 +119,7 @@ const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const km = m => (m / 1000).toLocaleString('it-IT', {maximumFractionDigits: m < 100000 ? 1 : 0, minimumFractionDigits: m < 100000 ? 1 : 0}) + ' km';
 const PERIODI = [7, 30, 180];
-let giorni = 30, squadra = '', dati = null, corrente = null, visibili = [];
+let giorni = 180, squadra = '', dati = null, corrente = null, visibili = [];   // 18/12/2026: si apre su «Tutte» (con 30 giorni un genitore vedeva la lista fermarsi al 16/01)
 try { const g = Number(localStorage.getItem('mb_giorni')); if (PERIODI.includes(g)) giorni = g; squadra = localStorage.getItem('mb_squadra') || ''; if (!['', 'U15', 'U17'].includes(squadra)) squadra = ''; } catch (e) {}
 
 // ---------- dati: chiave dal frammento #k=… (mai mandato a GitHub), indirizzo dell'app messo dal costruttore ----------
